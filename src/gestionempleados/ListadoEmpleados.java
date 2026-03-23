@@ -43,15 +43,13 @@ public class ListadoEmpleados {
 	 * @param nombre.                 Nombre del empleado
 	 * @param salarioBase.            Salario Base en euros del empleado.
 	 * @param porcentajeBonificacion. Porcentaje de bonificación del empleado.
-	 * @param horasExtrasRealizadas.  Horas extras realizadas.
 	 * @return empleadoAnadido. El empleado creado y añadido a la listaEmpleado
 	 */
-	public boolean anadirEmpleado(String dni, String nombre, double salarioBase, double porcentajeBonificacion,
-			int horasExtrasRealizadas) {
+	public boolean anadirEmpleado(String dni, String nombre, double salarioBase, double porcentajeBonificacion) {
 		boolean empleadoAnadido = false;
 		Empleado empleadoAAnadir = buscarPorDni(dni);
 		if (empleadoAAnadir == null) {
-			empleadoAAnadir = new Empleado(dni, nombre, salarioBase, porcentajeBonificacion, horasExtrasRealizadas);
+			empleadoAAnadir = new Empleado(dni, nombre, salarioBase, porcentajeBonificacion);
 			listaEmpleados.add(empleadoAAnadir);
 			empleadoAnadido = true;
 		}
@@ -64,7 +62,7 @@ public class ListadoEmpleados {
 	 */
 	public void listarEmpleados() {
 		if (listaEmpleados.isEmpty()) {
-			System.out.println("La lista de empleado está vacía.");
+			System.out.println("UPS. La lista de empleado está vacía.");
 		} else {
 			for (Empleado empleado : listaEmpleados) {
 				System.out.println(empleado.toString());

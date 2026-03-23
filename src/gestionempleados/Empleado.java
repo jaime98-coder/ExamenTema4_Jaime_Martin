@@ -9,9 +9,22 @@ public class Empleado {
 	private String nombre;
 	private double salarioBase;
 	private double porcentajeBonificacion;
+	// Atributo estático inicializado en 10 por ejemplo,por si el usuario quiere
+	// hacer uso del sistema sin entrar en el caso 7 (modificar precio hora extra)
 	static private double precioHoraExtra = 10;
-	private int horasExtrasRealizadas;
+	// Las inicializo por defecto en 0 para una mayor legibilidad de código, aunque
+	// ya es el valor por defecto
+	private int horasExtrasRealizadas = 0;
 
+	/**
+	 * Constructor completo con todos los datos necesarios para crear a un empleado
+	 * 
+	 * @param dni.                   Parametro único
+	 * @param nombre
+	 * @param salarioBase
+	 * @param porcentajeBonificacion
+	 * @param horasExtrasRealizadas
+	 */
 	public Empleado(String dni, String nombre, double salarioBase, double porcentajeBonificacion,
 			int horasExtrasRealizadas) {
 		setDni(dni);
@@ -22,7 +35,24 @@ public class Empleado {
 	}
 
 	/**
-	 * Constructor vacío por si necesitasemos crear algún empleado desde 0
+	 * SOBRECARGA DE CONSTRUCTOR donde está todo menos el número de horas extras
+	 * realizadas
+	 * 
+	 * @param dni
+	 * @param nombre
+	 * @param salarioBase
+	 * @param porcentajeBonificacion
+	 */
+	public Empleado(String dni, String nombre, double salarioBase, double porcentajeBonificacion) {
+		setDni(dni);
+		setNombre(nombre);
+		setSalarioBase(salarioBase);
+		setPorcentajeBonificacion(porcentajeBonificacion);
+	}
+
+	/**
+	 * Constructor vacío por si necesitasemos crear algún empleado desde 0 (no es el
+	 * caso)
 	 */
 	public Empleado() {
 
@@ -41,21 +71,39 @@ public class Empleado {
 	}
 
 	public void setNombre(String nombre) {
-		this.nombre = nombre;
+		if (nombre.equalsIgnoreCase("")) {
+			this.nombre = "Nombre no especificado";
+		} else {
+			this.nombre = nombre;
+		}
 	}
 
 	public double getSalarioBase() {
 		return salarioBase;
 	}
 
+	/**
+	 * Se le añade un IF para que no se permitan valores negativos, pero si iguales
+	 * a 0, por si hubiese alguna persona de prácticas la cual no pueda cobrar
+	 * 
+	 * @param salarioBase
+	 */
 	public void setSalarioBase(double salarioBase) {
-		this.salarioBase = salarioBase;
+		if (salarioBase >= 0) {
+			this.salarioBase = salarioBase;
+		}
 	}
 
 	public double getPorcentajeBonificacion() {
 		return porcentajeBonificacion;
 	}
 
+	/**
+	 * Set PorcentajeBonificacion para que no se permitan valores por debajo de 0 o
+	 * por encima de 30
+	 * 
+	 * @param porcentajeBonificacion
+	 */
 	public void setPorcentajeBonificacion(double porcentajeBonificacion) {
 		if (porcentajeBonificacion >= 0 && porcentajeBonificacion <= 30) {
 			this.porcentajeBonificacion = porcentajeBonificacion;
@@ -69,7 +117,9 @@ public class Empleado {
 	}
 
 	public static void setPrecioHoraExtra(double precioHoraExtra) {
-		Empleado.precioHoraExtra = precioHoraExtra;
+		if (precioHoraExtra >= 0) {
+			Empleado.precioHoraExtra = precioHoraExtra;
+		}
 	}
 
 	public int getHorasExtrasRealizadas() {
