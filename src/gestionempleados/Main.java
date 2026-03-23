@@ -71,6 +71,11 @@ public class Main {
 					porcentajeBonificacion = sc.nextDouble();
 					// Reset de buffer
 					sc.nextLine();
+					if (porcentajeBonificacion < 0 || porcentajeBonificacion > 30) {
+						System.out.println("ERROR. Porcentaje de bonificación fuera del rango permitido.");
+						System.out.println("Saliendo de 'Añadir Empleado', inténtelo de nuevo...");
+						break;
+					}
 
 					if (miGestor.anadirEmpleado(dniEmpleado, nombreEmpleado, salarioBase, porcentajeBonificacion)) {
 						System.out.println("Empleado creado correctamente");
